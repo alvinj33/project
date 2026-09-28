@@ -1,0 +1,26 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.navbar{
+background: color #000;
+top: 0;
+z-index: 10000;
+}
+
+.navbar .nav-container{ 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+#brand-logo{
+ color: #ffffff;
+ text-decoration: none;
+ font-size: 24px;
+ font-weight: bold;  
+
+}

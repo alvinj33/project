@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Club Sign-Up</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      background-color: #eef2f5;
+      color: #222;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    form {
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+    }
+
+    .intro {
+      margin: 0 0 22px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    label,
+    legend {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="search"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background-color: white;
+      font: inherit;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid #1478a5;
+      outline-offset: 1px;
+    }
+
+    fieldset {
+      margin: 0 0 15px;
+      padding: 0;
+      border: 0;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .radio-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      font-weight: normal;
+    }
+
+    button {
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 4px;
+      background-color: #0d70a5;
+      color: white;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #09577f;
+    }
+
+    .note {
+      margin: 14px 0 0;
+      color: #666;
+      font-size: 13px;
+    }
+
+    @media (max-width: 480px) {
+      .row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <form action="#" method="get">
+      <h1>Sign Up for the Coding Club</h1>
+      <p class="intro">Fill this out and we’ll email you before the first meeting.</p>
+
+      <div class="row">
+        <div class="field">
+          <label for="fullname">Full name</label>
+          <input type="text" id="fullname" name="fullname" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="major">Major</label>
+        <select id="major" name="major" required>
+          <option value="">Select your major</option>
+          <optgroup label="Engineering">
+            <option value="electrical-engineering">Electrical Engineering</option>
+            <option value="mechanical-engineering">Mechanical Engineering</option>
+          </optgroup>
+          <optgroup label="Computer Science">
+            <option value="computer-science">Computer Science</option>
+            <option value="software-engineering">Software Engineering</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="year">Year in school</label>
+        <input type="number" id="year" name="year" min="1" max="5" required>
+      </div>
+
+      <fieldset>
+        <legend>Coding experience</legend>
+        <div class="radio-group">
+          <label><input type="radio" name="experience" value="beginner" checked> New to coding</label>
+          <label><input type="radio" name="experience" value="some"> I have some experience</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="search">Search past club events (optional)</label>
+        <input type="search" id="search" name="search" placeholder="Search events">
+      </div>
+
+      <button type="submit">Sign up</button>
+      <p class="note">This sample form doesn’t send your information anywhere yet.</p>
+    </form>
+  </main>
+</body>
+</html>
