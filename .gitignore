@@ -1,0 +1,4 @@
+
+# Ignore Django local files
+/backend/mysite/db.sqlite3
+/backend/mysite/mysite/__pycache__/
