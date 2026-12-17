@@ -1,0 +1,4 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Log in | Church Fathers Library</title><link rel="stylesheet" href="{% static 'main/mysite.css' %}"></head><body>
+<header class="site-header"><nav class="nav-wrap"><a class="brand" href="{% url 'home' %}">Church Fathers <span>Library</span></a><a class="nav-link" href="{% url 'signup' %}">Sign up</a></nav></header>
+<main class="page-wrap auth-page"><p class="eyebrow">Welcome back</p><h1>Log in</h1><form class="auth-form" method="post">{% csrf_token %}{{ form.as_p }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="primary-link" type="submit">Log in</button></form><p class="muted">New here? <a href="{% url 'signup' %}">Create an account</a>.</p></main></body></html>

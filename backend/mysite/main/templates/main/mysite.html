@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse writings by the early Church Fathers.">
+  <title>Church Fathers Library</title><link rel="stylesheet" href="{% static 'main/mysite.css' %}">
+</head><body>
+<header class="site-header"><nav class="nav-wrap" aria-label="Main navigation">
+  <a class="brand" href="{% url 'home' %}">Church Fathers <span>Library</span></a>
+  <div class="nav-actions"><a class="nav-link" href="{% url 'sources' %}">Sources</a>
+  {% if user.is_authenticated %}<span class="welcome">Hello, {{ user.username }}</span>
+    <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="text-button" type="submit">Log out</button></form>
+  {% else %}<a class="nav-link" href="{% url 'login' %}">Log in</a><a class="nav-link signup-link" href="{% url 'signup' %}">Sign up</a>{% endif %}</div>
+</nav></header>
+<main class="page-wrap">
+  <section class="intro"><p class="eyebrow">A guide to early Christian writing</p><h1>Explore the Church Fathers</h1>
+    <p>Browse authors, open a source text, and save writings to your personal reading list.</p></section>
+  <section class="browse" aria-labelledby="browse-title"><div class="section-heading">
+    <div><p class="eyebrow">Browse by author</p><h2 id="browse-title">Writers and works</h2></div>
+    <div class="search-control"><label class="search-label" for="author-search">Find an author or writing</label><input id="author-search" class="search" type="search" placeholder="Search names or titles" autocomplete="off"></div>
+  </div><p id="no-results" class="empty-state" hidden>No matching authors or writings. Try another search.</p>
+  <div class="author-grid">{% for author in authors %}<article class="author-card">
+    {% if author.image_filename %}<img class="author-image" src="{% static 'main/images/' %}{{ author.image_filename }}" alt="Icon of {{ author.name }}">{% endif %}
+    <p class="author-era">{{ author.life_dates }}</p><h3>{{ author.name }}</h3><p class="author-description">{{ author.description }}</p>
+    <details><summary>Explore writings ({{ author.works.all|length }})</summary><ul class="work-list">{% for work in author.works.all %}
+      <li><div class="work-row"><a class="work-title" href="{{ work.source_url }}" target="_blank" rel="noopener noreferrer">{{ work.title }} <span aria-hidden="true">↗</span></a>
+      {% if user.is_authenticated %}<form action="{% url 'toggle_work' work.pk %}" method="post">{% csrf_token %}<button class="work-button{% if work.pk in saved_work_ids %} selected{% endif %}" type="submit">{% if work.pk in saved_work_ids %}✓ Saved{% else %}+ Save{% endif %}</button></form>
+      {% else %}<a class="work-button" href="{% url 'login' %}?next=/">Log in to save</a>{% endif %}</div></li>
+    {% endfor %}</ul></details></article>{% empty %}<p>No authors have been added yet.</p>{% endfor %}</div></section>
+  <aside class="reading-list" aria-labelledby="reading-title"><div><p class="eyebrow">Saved to your account</p><h2 id="reading-title">My reading list</h2></div>
+    {% if user.is_authenticated %}{% if saved_items %}<ul class="saved-list">{% for item in saved_items %}<li><span>{{ item.work.title }} <small>by {{ item.work.author.name }}</small></span>
+      <form action="{% url 'toggle_work' item.work.pk %}" method="post">{% csrf_token %}<button class="remove-button" type="submit" aria-label="Remove {{ item.work.title }}">Remove</button></form></li>{% endfor %}</ul>
+      {% else %}<p class="muted">Your list is empty. Save a writing above and it will stay with your account.</p>{% endif %}
+    {% else %}<p class="muted">Log in or create an account to save your reading list across visits.</p><a class="primary-link" href="{% url 'signup' %}">Create an account</a>{% endif %}
+  </aside>
+</main><footer class="site-footer">Texts open on their cited source websites.</footer>
+<script>
+  const search = document.querySelector('#author-search');
+  const cards = [...document.querySelectorAll('.author-card')];
+  const noResults = document.querySelector('#no-results');
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLocaleLowerCase(); let shown = 0;
+    cards.forEach(card => { const matches = card.textContent.toLocaleLowerCase().includes(query); card.hidden = !matches; if (matches) shown++; });
+    noResults.hidden = shown !== 0;
+  });
+</script></body></html>

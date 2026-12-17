@@ -1,0 +1,8 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources | Church Fathers Library</title><link rel="stylesheet" href="{% static 'main/mysite.css' %}"></head><body>
+<header class="site-header"><nav class="nav-wrap" aria-label="Main navigation"><a class="brand" href="{% url 'home' %}">Church Fathers <span>Library</span></a><a class="nav-link" href="{% url 'home' %}">Browse</a></nav></header>
+<main class="page-wrap source-page"><p class="eyebrow">Texts and editions</p><h1>Sources</h1>
+<p class="source-intro">Each writing links to an online text or publisher record. Edition notes identify the translation where that information is available.</p>
+{% for author in authors %}<section class="source-group"><h2>{{ author.name }}</h2><ul>{% for work in author.works.all %}<li><a href="{{ work.source_url }}" target="_blank" rel="noopener noreferrer">{{ work.title }} ↗</a><p><strong>{{ work.source_name }}.</strong> {{ work.citation }}</p></li>{% endfor %}</ul></section>{% endfor %}
+<a class="back-link" href="{% url 'home' %}">← Back to Browse</a></main></body></html>

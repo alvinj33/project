@@ -1,0 +1,4 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create account | Church Fathers Library</title><link rel="stylesheet" href="{% static 'main/mysite.css' %}"></head><body>
+<header class="site-header"><nav class="nav-wrap"><a class="brand" href="{% url 'home' %}">Church Fathers <span>Library</span></a><a class="nav-link" href="{% url 'login' %}">Log in</a></nav></header>
+<main class="page-wrap auth-page"><p class="eyebrow">Keep your chosen writings together</p><h1>Create an account</h1><form class="auth-form" method="post">{% csrf_token %}{{ form.as_p }}<button class="primary-link" type="submit">Create account</button></form><p class="muted">Django stores a secure password hash, not your plain-text password.</p></main></body></html>
