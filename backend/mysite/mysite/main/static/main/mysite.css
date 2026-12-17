@@ -1,0 +1,60 @@
+.navbar a {
+    display:flex;
+    align-items:center;
+    padding: 10px;
+    min-height: 80px;
+    color: #38291d;
+  color: #38291d;
+  text-decoration: none;
+  padding: 8px 14px;
+  margin: 0 6px;
+  border: 6px solid #9b742e;
+  outline: 2px solid #d4b56a;
+  outline-offset: -5px;
+  background: #ecc558;
+}
+
+
+.about{
+   color: #38291d;
+    text-decoration: none;
+}
+.source {
+    color: #38291d;
+    text-decoration: none;
+}
+
+.home {
+    color: #38291d;
+    text-decoration: none;
+}
+
+.home h1 {
+    margin: 0;
+}
+
+body {
+    margin: 0;
+    background: #f4ead5;
+    color: #38291d;
+    font-family: Georgia, serif;
+    min-height: 200vh;
+}
+
+.st-cyril,
+.st-augustine,
+.st-ignatius {
+  min-height: 450px;
+  box-sizing: border-box;
+  border: 2px solid #38291d;
+  padding: 20px;
+
+}
+
+  
+
+.f1title {
+    text-align: center;
+   font-size: 2em;
+
+}
